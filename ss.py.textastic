@@ -1,0 +1,48 @@
+cat > x.py <<'PY'
+def calculator():
+    print("\n===== MAY TINH PYTHON =====")
+    print("1. Cong (+)")
+    print("2. Tru (-)")
+    print("3. Nhan (*)")
+    print("4. Chia (/)")
+    print("0. Thoat")
+
+    while True:
+        try:
+            choice = input("\nChon phep tinh: ")
+
+            if choice == "0":
+                print("Da thoat!")
+                break
+
+            if choice not in ["1", "2", "3", "4"]:
+                print("Lua chon khong hop le!")
+                continue
+
+            a = float(input("Nhap so thu nhat: "))
+            b = float(input("Nhap so thu hai: "))
+
+            if choice == "1":
+                result = a + b
+                symbol = "+"
+            elif choice == "2":
+                result = a - b
+                symbol = "-"
+            elif choice == "3":
+                result = a * b
+                symbol = "*"
+            else:
+                if b == 0:
+                    print("Khong the chia cho 0!")
+                    continue
+                result = a / b
+                symbol = "/"
+
+            print(f"\nKet qua: {a} {symbol} {b} = {result}")
+
+        except ValueError:
+            print("Vui long nhap so hop le!")
+
+calculator()
+PY
+
